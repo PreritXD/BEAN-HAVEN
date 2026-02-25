@@ -1,0 +1,2518 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Bean Haven | Expertly Roasted Speciality Coffee</title>
+    <meta
+      name="description"
+      content="Single-origin specialty coffee, expertly roasted."
+    />
+    <meta name="theme-color" content="#0A0A0A" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=Inter:wght@300;400;500;600&display=swap"
+      rel="stylesheet"
+    />
+
+    <style>
+      /* ============================================
+       DESIGN SYSTEM & VARIABLES
+       ============================================ */
+      :root {
+        /* Colors */
+        --primary: #ff6b35;
+        /* neon orange — main CTAs, glows */
+        --accent: #ffd23f;
+        /* sunburst amber — highlights, stars */
+        --bg: #0a0a0a;
+        /* deep space black */
+        --bg-secondary: #111111;
+        /* card/section lift */
+        --bg-tertiary: #1a1a1a;
+        /* subtle section contrast */
+        --glass: rgba(255, 255, 255, 0.07);
+        --glass-hover: rgba(255, 255, 255, 0.12);
+        --glass-border: rgba(255, 255, 255, 0.12);
+        --cream: #f8f1e9;
+        /* warm white for headlines */
+        --text: #e0d6cc;
+        /* body text — warm gray, not pure white */
+        --text-muted: #7a7570;
+        /* secondary text */
+
+        /* Glass mixin */
+        --blur: blur(24px);
+        --blur-light: blur(12px);
+
+        /* Spacing rhythm (8pt grid) */
+        --space-xs: 8px;
+        --space-sm: 16px;
+        --space-md: 32px;
+        --space-lg: 64px;
+        --space-xl: 128px;
+
+        /* Typography scale */
+        --text-xs: 0.75rem;
+        --text-sm: 0.875rem;
+        --text-base: 1rem;
+        --text-lg: 1.25rem;
+        --text-xl: 1.5rem;
+        --text-2xl: 2rem;
+        --text-3xl: 3rem;
+        --text-4xl: 4.5rem;
+        --text-5xl: 6rem;
+
+        /* Motion */
+        --ease-apple: cubic-bezier(0.4, 0, 0.2, 1);
+        /* smooth, deliberate */
+        --ease-nike: cubic-bezier(0, 0, 0.2, 1);
+        /* fast out, Nike snap */
+        --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+        /* overshoot bounce */
+        --duration-fast: 150ms;
+        --duration-base: 300ms;
+        --duration-slow: 600ms;
+        --duration-reveal: 900ms;
+
+        /* Radius */
+        --radius-sm: 8px;
+        --radius-md: 16px;
+        --radius-lg: 24px;
+        --radius-xl: 40px;
+        --radius-pill: 9999px;
+
+        /* Shadows */
+        --shadow-glow: 0 0 40px rgba(255, 107, 53, 0.25);
+        --shadow-glow-lg: 0 0 80px rgba(255, 107, 53, 0.35);
+        --shadow-card: 0 8px 32px rgba(0, 0, 0, 0.4);
+        --shadow-float: 0 24px 64px rgba(0, 0, 0, 0.6);
+      }
+
+      /* ============================================
+       RESET & BASE STYLES
+       ============================================ */
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+
+      html,
+      body {
+        width: 100%;
+        min-height: 100vh;
+        background-color: var(--bg);
+        color: var(--text);
+        font-family: "Inter", sans-serif;
+        font-size: 16px;
+        line-height: 1.5;
+        overflow-x: hidden;
+        -webkit-font-smoothing: antialiased;
+        -moz-osx-font-smoothing: grayscale;
+        scroll-behavior: auto;
+        /* Handled by JS */
+      }
+
+      h1,
+      h2,
+      h3,
+      h4,
+      h5,
+      h6 {
+        font-family: "Syne", sans-serif;
+        color: var(--cream);
+        line-height: 1.1;
+        margin-bottom: var(--space-sm);
+      }
+
+      h1 {
+        font-weight: 800;
+        font-size: clamp(2.5rem, 8vw, 6rem);
+      }
+
+      h2 {
+        font-weight: 700;
+        font-size: clamp(2rem, 5vw, 4.5rem);
+      }
+
+      h3 {
+        font-weight: 600;
+        font-size: var(--text-2xl);
+      }
+
+      a {
+        color: inherit;
+        text-decoration: none;
+        transition: color var(--duration-fast) var(--ease-apple);
+      }
+
+      ul,
+      ol {
+        list-style: none;
+      }
+
+      button {
+        background: none;
+        border: none;
+        font: inherit;
+        color: inherit;
+        cursor: pointer;
+        padding: 0;
+      }
+
+      img {
+        max-width: 100%;
+        height: auto;
+        display: block;
+      }
+
+      /* Focus states for accessibility */
+      :focus-visible {
+        outline: 2px solid var(--primary);
+        outline-offset: 4px;
+        border-radius: var(--radius-sm);
+      }
+
+      /* Container */
+      .container {
+        width: 100%;
+        max-width: 1280px;
+        margin: 0 auto;
+        padding: 0 var(--space-md);
+      }
+
+      /* Typography Utilities */
+      .text-muted {
+        color: var(--text-muted);
+      }
+
+      .text-accent {
+        color: var(--accent);
+      }
+
+      .font-syne {
+        font-family: "Syne", sans-serif;
+      }
+
+      .font-inter {
+        font-family: "Inter", sans-serif;
+      }
+
+      /* Reveal Animation Base */
+      [data-reveal] {
+        opacity: 0;
+        transform: translateY(30px);
+        transition:
+          opacity var(--duration-reveal) var(--ease-apple),
+          transform var(--duration-reveal) var(--ease-apple);
+      }
+
+      [data-reveal].revealed {
+        opacity: 1;
+        transform: translateY(0);
+      }
+
+      /* Glassmorphism Common Class */
+      .glass {
+        background: var(--glass);
+        border: 1px solid var(--glass-border);
+        backdrop-filter: var(--blur);
+        -webkit-backdrop-filter: var(--blur);
+        border-radius: var(--radius-md);
+        transition:
+          background var(--duration-base) var(--ease-apple),
+          box-shadow var(--duration-base) var(--ease-apple),
+          transform var(--duration-base) var(--ease-spring);
+      }
+
+      .glass:hover {
+        background: var(--glass-hover);
+        box-shadow: var(--shadow-glow);
+      }
+
+      /* Buttons */
+      .btn {
+        position: relative;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        padding: 14px 32px;
+        border-radius: var(--radius-pill);
+        font-weight: 500;
+        font-family: "Inter", sans-serif;
+        letter-spacing: 0.5px;
+        overflow: hidden;
+        transition:
+          transform var(--duration-fast) var(--ease-nike),
+          box-shadow var(--duration-fast) var(--ease-nike),
+          background-color var(--duration-fast) var(--ease-nike);
+        z-index: 1;
+      }
+
+      .btn:active {
+        transform: scale(0.96);
+      }
+
+      .btn-primary {
+        background: var(--primary);
+        color: #fff;
+      }
+
+      .btn-primary:hover {
+        box-shadow: var(--shadow-glow);
+        background: #ff7f50;
+      }
+
+      .btn-glass {
+        background: var(--glass);
+        border: 1px solid var(--glass-border);
+        color: var(--cream);
+        backdrop-filter: var(--blur-light);
+        -webkit-backdrop-filter: var(--blur-light);
+      }
+
+      .btn-glass:hover {
+        background: var(--glass-hover);
+        box-shadow: var(--shadow-glow);
+        border-color: rgba(255, 107, 53, 0.3);
+      }
+
+      /* Ripple Effect */
+      .ripple {
+        position: absolute;
+        border-radius: 50%;
+        transform: scale(0);
+        animation: ripple 600ms linear;
+        background-color: rgba(255, 255, 255, 0.3);
+        pointer-events: none;
+      }
+
+      @keyframes ripple {
+        to {
+          transform: scale(4);
+          opacity: 0;
+        }
+      }
+
+      /* Section Padding */
+      section {
+        padding: var(--space-xl) 0;
+        position: relative;
+      }
+
+      /* ============================================
+       CUSTOM CURSOR
+       ============================================ */
+      @media (pointer: coarse) {
+        #cursor {
+          display: none !important;
+        }
+      }
+
+      #cursor {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 20px;
+        height: 20px;
+        background: var(--primary);
+        border-radius: 50%;
+        pointer-events: none;
+        z-index: 9999;
+        mix-blend-mode: screen;
+        transform: translate(-50%, -50%);
+        transition:
+          width 0.3s var(--ease-apple),
+          height 0.3s var(--ease-apple),
+          background 0.3s var(--ease-apple);
+      }
+
+      #cursor.grow {
+        width: 50px;
+        height: 50px;
+        background: rgba(255, 107, 53, 0.5);
+        backdrop-filter: blur(4px);
+      }
+
+      /* ============================================
+       NAVIGATION
+       ============================================ */
+      .navbar {
+        position: sticky;
+        top: 0;
+        width: 100%;
+        z-index: 1000;
+        padding: var(--space-sm) 0;
+        transition:
+          background var(--duration-base) var(--ease-apple),
+          padding var(--duration-base) var(--ease-apple),
+          border-bottom var(--duration-base) var(--ease-apple);
+        border-bottom: 1px solid transparent;
+      }
+
+      .navbar.scrolled {
+        background: rgba(10, 10, 10, 0.85);
+        backdrop-filter: blur(24px);
+        -webkit-backdrop-filter: blur(24px);
+        padding: 12px 0;
+        border-bottom: 1px solid var(--glass-border);
+      }
+
+      .nav-container {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+      }
+
+      .logo {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        font-family: "Syne", sans-serif;
+        font-weight: 800;
+        font-size: var(--text-xl);
+        color: var(--cream);
+        z-index: 1001;
+        /* Above mobile menu */
+      }
+
+      .logo svg {
+        width: 24px;
+        height: 24px;
+        fill: var(--primary);
+        transition: transform var(--duration-fast) var(--ease-spring);
+      }
+
+      .logo:hover svg {
+        transform: rotate(15deg) scale(1.1);
+      }
+
+      .nav-links {
+        display: flex;
+        gap: var(--space-md);
+        align-items: center;
+      }
+
+      .nav-link {
+        font-weight: 500;
+        color: var(--text);
+        position: relative;
+        padding: 4px 0;
+      }
+
+      .nav-link::after {
+        content: "";
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        width: 100%;
+        height: 2px;
+        background: var(--primary);
+        transform: scaleX(0);
+        transform-origin: right;
+        transition: transform var(--duration-base) var(--ease-apple);
+      }
+
+      .nav-link:hover {
+        color: var(--cream);
+      }
+
+      .nav-link:hover::after,
+      .nav-link.active::after {
+        transform: scaleX(1);
+        transform-origin: left;
+      }
+
+      .nav-actions {
+        display: flex;
+        align-items: center;
+        gap: var(--space-sm);
+        z-index: 1001;
+      }
+
+      .cart-btn {
+        position: relative;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 44px;
+        height: 44px;
+        border-radius: 50%;
+        background: var(--glass);
+        border: 1px solid var(--glass-border);
+        transition:
+          background var(--duration-base) var(--ease-apple),
+          transform var(--duration-fast) var(--ease-nike);
+      }
+
+      .cart-btn:hover {
+        background: var(--glass-hover);
+        transform: translateY(-2px);
+      }
+
+      .cart-btn svg {
+        width: 20px;
+        height: 20px;
+        stroke: var(--cream);
+        stroke-width: 2;
+        fill: none;
+      }
+
+      .cart-count {
+        position: absolute;
+        top: -4px;
+        right: -4px;
+        background: var(--primary);
+        color: white;
+        font-size: 10px;
+        font-weight: 700;
+        width: 18px;
+        height: 18px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        transform: scale(0);
+        transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+      }
+
+      .cart-count.visible {
+        transform: scale(1);
+      }
+
+      /* Mobile Menu Toggle */
+      .menu-toggle {
+        display: none;
+        width: 44px;
+        height: 44px;
+        position: relative;
+        background: var(--glass);
+        border: 1px solid var(--glass-border);
+        border-radius: 50%;
+        z-index: 1001;
+      }
+
+      #nav-toggle {
+        display: none;
+      }
+
+      .hamburger {
+        width: 20px;
+        height: 2px;
+        background: var(--cream);
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        transition: background 0.2s;
+      }
+
+      .hamburger::before,
+      .hamburger::after {
+        content: "";
+        position: absolute;
+        width: 100%;
+        height: 2px;
+        background: var(--cream);
+        left: 0;
+        transition: transform 0.3s var(--ease-apple);
+      }
+
+      .hamburger::before {
+        top: -6px;
+      }
+
+      .hamburger::after {
+        top: 6px;
+      }
+
+      #nav-toggle:checked ~ .menu-toggle .hamburger {
+        background: transparent;
+      }
+
+      #nav-toggle:checked ~ .menu-toggle .hamburger::before {
+        transform: translateY(6px) rotate(45deg);
+      }
+
+      #nav-toggle:checked ~ .menu-toggle .hamburger::after {
+        transform: translateY(-6px) rotate(-45deg);
+      }
+
+      @media (max-width: 768px) {
+        .nav-links {
+          position: fixed;
+          inset: 0;
+          background: #0a0a0a;
+          flex-direction: column;
+          justify-content: center;
+          align-items: center;
+          gap: var(--space-lg);
+          transform: translateY(-100%);
+          transition: transform 0.5s var(--ease-apple);
+          opacity: 0;
+          pointer-events: none;
+        }
+
+        #nav-toggle:checked ~ .nav-container .nav-links {
+          transform: translateY(0);
+          opacity: 1;
+          pointer-events: auto;
+        }
+
+        .nav-link {
+          font-family: "Syne", sans-serif;
+          font-size: var(--text-3xl);
+          font-weight: 700;
+          opacity: 0;
+          transform: translateY(20px);
+          transition:
+            opacity 0.4s var(--ease-apple),
+            transform 0.4s var(--ease-apple);
+        }
+
+        #nav-toggle:checked ~ .nav-container .nav-links .nav-link {
+          opacity: 1;
+          transform: translateY(0);
+        }
+
+        .nav-link:nth-child(1) {
+          transition-delay: 0.1s;
+        }
+
+        .nav-link:nth-child(2) {
+          transition-delay: 0.2s;
+        }
+
+        .nav-link:nth-child(3) {
+          transition-delay: 0.3s;
+        }
+
+        .nav-link:nth-child(4) {
+          transition-delay: 0.4s;
+        }
+
+        .nav-link:nth-child(5) {
+          transition-delay: 0.5s;
+        }
+
+        .menu-toggle {
+          display: block;
+        }
+      }
+
+      /* ============================================
+       HERO SECTION
+       ============================================ */
+      .hero {
+        position: relative;
+        min-height: 100vh;
+        display: grid;
+        place-items: center;
+        text-align: center;
+        margin-top: -85px;
+        /* Pull up under nav */
+        padding-top: 85px;
+        background-image: url("https://images.unsplash.com/photo-1447933601403-0c6688de566e?w=1920&q=80");
+        background-size: cover;
+        background-position: center;
+        background-attachment: fixed;
+      }
+
+      .hero::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(
+          to bottom,
+          rgba(10, 10, 10, 0.3) 0%,
+          rgba(10, 10, 10, 0.7) 60%,
+          rgba(10, 10, 10, 1) 100%
+        );
+        z-index: 1;
+      }
+
+      /* Grain texture overlay */
+      .hero::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+        opacity: 0.03;
+        pointer-events: none;
+        z-index: 2;
+      }
+
+      .hero-content {
+        position: relative;
+        z-index: 3;
+        max-width: 900px;
+        padding: 0 var(--space-md);
+      }
+
+      .hero-title {
+        color: var(--cream);
+        margin-bottom: var(--space-md);
+        text-shadow:
+          1px 1px 0 #8b4513,
+          2px 2px 0 #7a3b10,
+          3px 3px 0 #6b320d,
+          4px 4px 0 #5c2a0a,
+          5px 5px 0 #4d2208,
+          6px 6px 12px rgba(0, 0, 0, 0.8),
+          0 0 60px rgba(255, 107, 53, 0.3);
+        animation: heroFloat 8s ease-in-out infinite alternate;
+      }
+
+      @keyframes heroFloat {
+        0% {
+          transform: translateY(0px);
+        }
+
+        100% {
+          transform: translateY(-15px);
+        }
+      }
+
+      .hero-subtitle {
+        font-size: var(--text-lg);
+        font-family: "Inter", sans-serif;
+        font-weight: 300;
+        color: #d0c6bc;
+        /* slightly brighter than muted for contrast */
+        margin-bottom: var(--space-lg);
+        max-width: 600px;
+        margin-inline: auto;
+      }
+
+      .hero-ctas {
+        display: flex;
+        gap: var(--space-md);
+        justify-content: center;
+        flex-wrap: wrap;
+      }
+
+      .scroll-indicator {
+        position: absolute;
+        bottom: var(--space-lg);
+        left: 50%;
+        transform: translateX(-50%);
+        z-index: 3;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 8px;
+        color: var(--text-muted);
+        font-size: var(--text-xs);
+        letter-spacing: 2px;
+        text-transform: uppercase;
+        animation: bounce 2s infinite;
+      }
+
+      .scroll-indicator svg {
+        width: 24px;
+        height: 24px;
+        stroke: var(--text-muted);
+        stroke-width: 2;
+        fill: none;
+      }
+
+      @keyframes bounce {
+        0%,
+        20%,
+        50%,
+        80%,
+        100% {
+          transform: translateX(-50%) translateY(0);
+        }
+
+        40% {
+          transform: translateX(-50%) translateY(10px);
+        }
+
+        60% {
+          transform: translateX(-50%) translateY(5px);
+        }
+      }
+
+      /* TOAST */
+      .toast-container {
+        position: fixed;
+        bottom: var(--space-md);
+        right: var(--space-md);
+        z-index: 2000;
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+      }
+
+      .toast {
+        background: rgba(10, 10, 10, 0.9);
+        border: 1px solid var(--primary);
+        box-shadow: var(--shadow-glow);
+        color: white;
+        padding: 12px 24px;
+        border-radius: var(--radius-sm);
+        backdrop-filter: blur(8px);
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        transform: translateX(120%);
+        transition:
+          transform 0.4s var(--ease-spring),
+          opacity 0.4s var(--ease-apple);
+      }
+
+      .toast.show {
+        transform: translateX(0);
+      }
+
+      .toast.hide {
+        opacity: 0;
+        transform: translateY(-20px);
+      }
+
+      /* ============================================
+       PRODUCT GRID (SHOP)
+       ============================================ */
+      #shop {
+        background: var(--bg-secondary);
+      }
+
+      .section-header {
+        text-align: center;
+        margin-bottom: var(--space-lg);
+      }
+
+      .filter-bar {
+        display: flex;
+        justify-content: center;
+        gap: var(--space-sm);
+        margin-bottom: var(--space-lg);
+        flex-wrap: wrap;
+      }
+
+      .filter-btn {
+        padding: 8px 16px;
+        border-radius: var(--radius-pill);
+        font-size: var(--text-sm);
+        transition:
+          background 0.3s var(--ease-apple),
+          color 0.3s var(--ease-apple);
+      }
+
+      .filter-btn.active {
+        background: var(--primary);
+        color: white;
+        border-color: var(--primary);
+      }
+
+      .product-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+        gap: var(--space-md);
+      }
+
+      .product-card {
+        background: var(--glass);
+        border: 1px solid var(--glass-border);
+        backdrop-filter: var(--blur-light);
+        -webkit-backdrop-filter: var(--blur-light);
+        border-radius: var(--radius-lg);
+        overflow: hidden;
+        transition:
+          transform var(--duration-base) var(--ease-spring),
+          box-shadow var(--duration-base) var(--ease-apple),
+          opacity 0.4s var(--ease-apple);
+        position: relative;
+      }
+
+      .product-card.hidden {
+        opacity: 0;
+        transform: scale(0.95);
+        pointer-events: none;
+        position: absolute;
+      }
+
+      .product-card:hover {
+        transform: translateY(-10px) scale(1.02);
+        box-shadow: var(--shadow-glow-lg), var(--shadow-float);
+      }
+
+      .card-image-wrap {
+        position: relative;
+        overflow: hidden;
+        aspect-ratio: 1;
+      }
+
+      .card-image-wrap img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        transition: transform var(--duration-slow) var(--ease-apple);
+      }
+
+      .product-card:hover .card-image-wrap img {
+        transform: scale(1.05);
+      }
+
+      .card-quick-add {
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        transform: translateY(100%);
+        transition: transform var(--duration-base) var(--ease-nike);
+        background: rgba(10, 10, 10, 0.9);
+        backdrop-filter: blur(8px);
+        padding: var(--space-sm);
+      }
+
+      .product-card:hover .card-quick-add {
+        transform: translateY(0);
+      }
+
+      .add-to-cart-btn {
+        width: 100%;
+        padding: 12px;
+        background: var(--primary);
+        color: white;
+        border-radius: var(--radius-sm);
+        font-weight: 600;
+        transition: background var(--duration-fast);
+      }
+
+      .add-to-cart-btn:hover {
+        background: #ff7f50;
+      }
+
+      .card-body {
+        padding: var(--space-md);
+      }
+
+      .roast-badge {
+        font-size: 10px;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        color: var(--primary);
+        font-weight: 600;
+        display: block;
+        margin-bottom: 8px;
+      }
+
+      .product-name {
+        font-size: var(--text-lg);
+        margin-bottom: 8px;
+      }
+
+      .product-meta {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        margin-bottom: 16px;
+        font-size: var(--text-sm);
+      }
+
+      .stars {
+        color: var(--accent);
+      }
+
+      .review-count {
+        color: var(--text-muted);
+      }
+
+      .product-footer {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        font-weight: 300;
+        font-size: var(--text-lg);
+      }
+
+      /* ============================================
+       MENU SECTION
+       ============================================ */
+      #menu {
+        background: var(--bg);
+      }
+
+      .menu-tabs {
+        display: flex;
+        justify-content: center;
+        gap: var(--space-sm);
+        margin-bottom: var(--space-lg);
+        flex-wrap: wrap;
+      }
+
+      .tab-btn {
+        padding: 10px 24px;
+        border-radius: var(--radius-pill);
+        font-weight: 500;
+        transition: all var(--duration-base) var(--ease-apple);
+      }
+
+      .tab-btn.active {
+        background: var(--primary);
+        color: white;
+      }
+
+      .menu-panel {
+        display: none;
+        opacity: 0;
+        transform: translateY(20px);
+        transition:
+          opacity var(--duration-base) var(--ease-apple),
+          transform var(--duration-base) var(--ease-apple);
+      }
+
+      .menu-panel.active {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: var(--space-md);
+        opacity: 1;
+        transform: translateY(0);
+      }
+
+      @media (min-width: 768px) {
+        .menu-panel.active {
+          grid-template-columns: 1fr 1fr;
+        }
+      }
+
+      .menu-item {
+        padding: var(--space-md);
+        background: var(--glass);
+        border: 1px solid var(--glass-border);
+        border-radius: var(--radius-md);
+      }
+
+      .menu-item-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: baseline;
+        margin-bottom: 8px;
+        border-bottom: 1px dashed var(--glass-border);
+        padding-bottom: 8px;
+      }
+
+      .menu-item-name {
+        font-weight: 500;
+        font-size: var(--text-lg);
+        font-family: "Inter", sans-serif;
+      }
+
+      .menu-item-price {
+        color: var(--accent);
+        font-weight: 600;
+      }
+
+      /* ============================================
+       ABOUT & TIMELINE SECTION
+       ============================================ */
+      #about {
+        background: var(--bg-tertiary);
+        overflow: hidden;
+      }
+
+      .team-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+        gap: var(--space-md);
+        margin-bottom: var(--space-xl);
+      }
+
+      .team-card {
+        position: relative;
+        border-radius: var(--radius-lg);
+        overflow: hidden;
+        aspect-ratio: 4/5;
+        border: 1px solid var(--glass-border);
+      }
+
+      .team-card img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        transition: transform var(--duration-slow) var(--ease-apple);
+      }
+
+      .team-card:hover img {
+        transform: scale(1.05);
+      }
+
+      .team-info {
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        background: rgba(10, 10, 10, 0.85);
+        backdrop-filter: blur(8px);
+        padding: var(--space-md);
+        transform: translateY(100%);
+        transition: transform var(--duration-base) var(--ease-nike);
+      }
+
+      .team-card:hover .team-info {
+        transform: translateY(0);
+      }
+
+      .timeline-container {
+        display: flex;
+        overflow-x: auto;
+        padding-bottom: var(--space-md);
+        scroll-snap-type: x mandatory;
+        scrollbar-width: none;
+      }
+
+      .timeline-container::-webkit-scrollbar {
+        display: none;
+      }
+
+      .timeline-item {
+        flex: 0 0 300px;
+        scroll-snap-align: start;
+        position: relative;
+        padding: 0 var(--space-md);
+        opacity: 0;
+        transform: translateY(20px);
+        transition:
+          opacity var(--duration-reveal) var(--ease-apple),
+          transform var(--duration-reveal) var(--ease-apple);
+      }
+
+      .timeline-item.visible {
+        opacity: 1;
+        transform: translateY(0);
+      }
+
+      .timeline-line {
+        position: absolute;
+        top: 10px;
+        left: 0;
+        width: 100%;
+        height: 2px;
+        background: var(--glass-border);
+        z-index: 1;
+      }
+
+      .timeline-dot {
+        width: 20px;
+        height: 20px;
+        background: var(--primary);
+        border-radius: 50%;
+        position: relative;
+        z-index: 2;
+        border: 2px solid rgba(255, 255, 255, 0.3);
+        border-radius: 50%;
+        border-top-color: white;
+        animation: spin 1s linear infinite;
+        margin-right: 8px;
+      }
+
+      @keyframes spin {
+        to {
+          transform: rotate(360deg);
+        }
+      }
+
+      .btn-submit.loading .spinner {
+        display: inline-block;
+      }
+
+      .success-state {
+        position: absolute;
+        inset: 0;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        background: var(--bg-secondary);
+        opacity: 0;
+        pointer-events: none;
+        transition: opacity var(--duration-base) var(--ease-apple);
+        text-align: center;
+        z-index: 10;
+      }
+
+      .success-state.active {
+        opacity: 1;
+        pointer-events: auto;
+      }
+
+      .success-icon {
+        width: 48px;
+        height: 48px;
+        background: var(--primary);
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin-bottom: var(--space-md);
+        color: white;
+      }
+
+      .success-icon svg {
+        width: 24px;
+        height: 24px;
+        stroke: currentColor;
+        stroke-width: 3;
+        fill: none;
+      }
+
+      @keyframes formShake {
+        0%,
+        100% {
+          transform: translateX(0);
+        }
+
+        20%,
+        60% {
+          transform: translateX(-5px);
+        }
+
+        40%,
+        80% {
+          transform: translateX(5px);
+        }
+      }
+
+      .contact-form.shake {
+        animation: formShake 400ms var(--ease-apple);
+      }
+
+      .confetti {
+        position: fixed;
+        width: 10px;
+        height: 10px;
+        pointer-events: none;
+        z-index: 9999;
+        animation: confetti-fall linear forwards;
+      }
+
+      @keyframes confetti-fall {
+        0% {
+          transform: translateY(100vh) rotate(0deg);
+          opacity: 1;
+        }
+
+        100% {
+          transform: translateY(-10vh) rotate(720deg);
+          opacity: 0;
+        }
+      }
+
+      /* ============================================
+           FOOTER SECTION
+           ============================================ */
+      footer {
+        background: #050505;
+        padding: var(--space-xl) 0 var(--space-md);
+        border-top: 1px solid var(--glass-border);
+      }
+
+      .footer-grid {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: var(--space-xl);
+        margin-bottom: var(--space-xl);
+      }
+
+      @media (min-width: 768px) {
+        .footer-grid {
+          grid-template-columns: 2fr 1fr 1fr;
+        }
+      }
+
+      .footer-brand .logo {
+        margin-bottom: var(--space-sm);
+        display: inline-flex;
+      }
+
+      .footer-brand p {
+        color: var(--text-muted);
+        max-width: 300px;
+        font-weight: 300;
+      }
+
+      .footer-links h4 {
+        font-family: "Inter", sans-serif;
+        font-size: var(--text-base);
+        margin-bottom: var(--space-md);
+      }
+
+      .footer-links ul {
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+      }
+
+      .footer-links a {
+        color: var(--text-muted);
+        transition: color var(--duration-fast);
+      }
+
+      .footer-links a:hover {
+        color: var(--cream);
+      }
+
+      .social-links {
+        display: flex;
+        gap: var(--space-sm);
+        margin-bottom: var(--space-lg);
+      }
+
+      .social-icon {
+        width: 40px;
+        height: 40px;
+        border-radius: 50%;
+        background: var(--glass);
+        border: 1px solid var(--glass-border);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        transition: all var(--duration-base) var(--ease-spring);
+      }
+
+      .social-icon svg {
+        width: 18px;
+        height: 18px;
+        fill: var(--cream);
+        transition: all var(--duration-base);
+      }
+
+      .social-icon:hover {
+        transform: translateY(-4px);
+        border-color: rgba(255, 107, 53, 0.3);
+      }
+
+      .social-icon:hover svg {
+        fill: var(--primary);
+        filter: drop-shadow(0 0 8px var(--primary));
+        transform: scale(1.1);
+      }
+
+      .newsletter-form {
+        position: relative;
+        display: flex;
+        align-items: center;
+      }
+
+      .newsletter-input {
+        width: 100%;
+        background: var(--text-muted);
+        background: rgba(255, 255, 255, 0.05);
+        border: 1px solid var(--glass-border);
+        border-radius: var(--radius-pill);
+        padding: 12px 24px;
+        color: var(--cream);
+        outline: none;
+        transition: all 0.3s;
+      }
+
+      .newsletter-input:focus {
+        border-color: var(--primary);
+      }
+
+      .newsletter-btn {
+        position: absolute;
+        right: 4px;
+        background: var(--primary);
+        color: white;
+        padding: 8px 16px;
+        border-radius: var(--radius-pill);
+        font-size: var(--text-sm);
+        font-weight: 600;
+        transition: background 0.3s;
+      }
+
+      .newsletter-btn:hover {
+        background: #ff7f50;
+      }
+
+      .newsletter-success {
+        position: absolute;
+        inset: 0;
+        display: flex;
+        align-items: center;
+        padding-left: 24px;
+        color: var(--primary);
+        font-weight: 500;
+        opacity: 0;
+        pointer-events: none;
+        transition: opacity 0.3s;
+      }
+
+      .footer-bottom {
+        display: flex;
+        flex-direction: column;
+        gap: var(--space-sm);
+        align-items: center;
+        text-align: center;
+        border-top: 1px solid var(--glass-border);
+        padding-top: var(--space-md);
+        color: #555;
+        font-size: var(--text-xs);
+      }
+
+      @media (min-width: 768px) {
+        .footer-bottom {
+          flex-direction: row;
+          justify-content: space-between;
+          text-align: left;
+        }
+      }
+    </style>
+  </head>
+
+  <body>
+    <!-- CUSTOM CURSOR -->
+    <div id="cursor"></div>
+
+    <!-- NAVIGATION -->
+    <input type="checkbox" id="nav-toggle" />
+    <nav class="navbar" id="navbar">
+      <!-- Notice Banner -->
+      <div
+        style="
+          position: absolute;
+          top: 8px;
+          right: var(--space-md);
+          font-size: 0.65rem;
+          color: var(--text-muted);
+          opacity: 0.5;
+          z-index: 2000;
+          pointer-events: none;
+          letter-spacing: 0.5px;
+        "
+      >
+        *Images are placeholders and may not be accurate.
+      </div>
+
+      <div class="container nav-container" style="position: relative">
+        <a href="#" class="logo" data-cursor-grow>
+          <svg viewBox="0 0 24 24">
+            <path
+              d="M18.8 6.5C18.2 5 16.5 4 14.5 4c-3.3 0-6 2.7-6 6 0 .5.1 1 .2 1.4-1.5.8-2.7 2-3.3 3.5C4.8 16.4 6.5 17.4 8.5 17.4c3.3 0 6-2.7 6-6 0-.5-.1-1-.2-1.4 1.5-.8 2.7-2 3.3-3.5zm-5.8 8.8c.6 1.1.9 2.2.9 3.2 0 1.2-.5 2.2-1.2 2.9-.6-.9-.9-2-.9-3 0-1.2.5-2.2 1.2-2.9z"
+            />
+          </svg>
+          Bean Haven
+        </a>
+
+        <div class="nav-links">
+          <a href="#home" class="nav-link active" data-cursor-grow>Home</a>
+          <a href="#shop" class="nav-link" data-cursor-grow>Shop</a>
+          <a href="#menu" class="nav-link" data-cursor-grow>Menu</a>
+          <a href="#about" class="nav-link" data-cursor-grow>About</a>
+          <a href="#contact" class="nav-link" data-cursor-grow>Contact</a>
+        </div>
+
+        <div class="nav-actions">
+          <button class="cart-btn" aria-label="Cart" data-cursor-grow>
+            <svg viewBox="0 0 24 24">
+              <path
+                d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4H6zM3 6h18M16 10a4 4 0 0 1-8 0"
+              />
+            </svg>
+            <span class="cart-count">0</span>
+          </button>
+          <label
+            for="nav-toggle"
+            class="menu-toggle"
+            aria-label="Toggle Menu"
+            data-cursor-grow
+          >
+            <span class="hamburger"></span>
+          </label>
+        </div>
+      </div>
+    </nav>
+
+    <!-- HERO SECTION -->
+    <header id="home" class="hero">
+      <div class="container hero-content">
+        <h1 class="hero-title" data-reveal>Discover Your Perfect Brew</h1>
+        <p class="hero-subtitle" data-reveal style="transition-delay: 100ms">
+          Single-origin beans. Expertly roasted. Made for your mornings. Your
+          ritual starts here.
+        </p>
+        <div class="hero-ctas" data-reveal style="transition-delay: 200ms">
+          <a href="#shop" class="btn btn-primary" data-cursor-grow>Shop Now</a>
+          <a href="#menu" class="btn btn-glass" data-cursor-grow>View Menu</a>
+        </div>
+      </div>
+
+      <div class="scroll-indicator">
+        Scroll
+        <svg viewBox="0 0 24 24">
+          <polyline points="6 9 12 15 18 9"></polyline>
+        </svg>
+      </div>
+    </header>
+
+    <!-- MAIN WRAPPER -->
+    <main>
+      <!-- Placeholder for Sections 3-8, which will be appended via JS during development or injected via tool next -->
+      <!-- SECTION 3: SHOP -->
+      <section id="shop" class="container">
+        <div class="section-header" data-reveal>
+          <h2>Our Roasts</h2>
+          <p class="text-muted">Freshly roasted in small batches.</p>
+        </div>
+
+        <div class="filter-bar" data-reveal style="transition-delay: 100ms">
+          <button
+            class="btn btn-glass filter-btn active"
+            data-filter="all"
+            data-cursor-grow
+          >
+            All
+          </button>
+          <button
+            class="btn btn-glass filter-btn"
+            data-filter="light"
+            data-cursor-grow
+          >
+            Light
+          </button>
+          <button
+            class="btn btn-glass filter-btn"
+            data-filter="medium"
+            data-cursor-grow
+          >
+            Medium
+          </button>
+          <button
+            class="btn btn-glass filter-btn"
+            data-filter="dark"
+            data-cursor-grow
+          >
+            Dark
+          </button>
+          <button
+            class="btn btn-glass filter-btn"
+            data-filter="espresso"
+            data-cursor-grow
+          >
+            Espresso
+          </button>
+        </div>
+
+        <div
+          class="product-grid"
+          id="product-grid"
+          data-reveal
+          style="transition-delay: 200ms"
+        >
+          <!-- Products rendered by JS -->
+        </div>
+      </section>
+
+      <!-- SECTION 4: MENU -->
+      <section id="menu" class="container">
+        <div class="section-header" data-reveal>
+          <h2>The Café Menu</h2>
+          <p class="text-muted">Crafted with precision.</p>
+        </div>
+
+        <div class="menu-tabs" data-reveal>
+          <button
+            class="btn btn-glass tab-btn active"
+            data-target="espresso"
+            data-cursor-grow
+          >
+            Espresso Drinks
+          </button>
+          <button
+            class="btn btn-glass tab-btn"
+            data-target="brew"
+            data-cursor-grow
+          >
+            Brew Methods
+          </button>
+          <button
+            class="btn btn-glass tab-btn"
+            data-target="seasonal"
+            data-cursor-grow
+          >
+            Seasonal Specials
+          </button>
+        </div>
+
+        <div class="menu-content" data-reveal>
+          <div class="menu-panel active" id="espresso">
+            <div class="menu-item">
+              <div class="menu-item-header">
+                <span class="menu-item-name">Double Espresso</span>
+                <span class="menu-item-price">$3.50</span>
+              </div>
+              <p class="text-muted text-sm">
+                Our House Espresso Blend. Bold and syrupy.
+              </p>
+            </div>
+            <div class="menu-item">
+              <div class="menu-item-header">
+                <span class="menu-item-name">Cortado</span>
+                <span class="menu-item-price">$4.25</span>
+              </div>
+              <p class="text-muted text-sm">
+                Equal parts espresso and steamed milk.
+              </p>
+            </div>
+            <div class="menu-item">
+              <div class="menu-item-header">
+                <span class="menu-item-name">Oat Milk Latte</span>
+                <span class="menu-item-price">$5.50</span>
+              </div>
+              <p class="text-muted text-sm">
+                Perfectly textured oat milk over double shot.
+              </p>
+            </div>
+            <div class="menu-item">
+              <div class="menu-item-header">
+                <span class="menu-item-name">Flat White</span>
+                <span class="menu-item-price">$4.75</span>
+              </div>
+              <p class="text-muted text-sm">
+                Micro-foamed milk with a strong espresso base.
+              </p>
+            </div>
+          </div>
+
+          <div class="menu-panel" id="brew">
+            <div class="menu-item">
+              <div class="menu-item-header">
+                <span class="menu-item-name">Pour Over (V60)</span>
+                <span class="menu-item-price">$5.00</span>
+              </div>
+              <p class="text-muted text-sm">
+                Clean, bright, fruit-forward single origins.
+              </p>
+            </div>
+            <div class="menu-item">
+              <div class="menu-item-header">
+                <span class="menu-item-name">Chemex (For Two)</span>
+                <span class="menu-item-price">$9.00</span>
+              </div>
+              <p class="text-muted text-sm">
+                Smooth, tea-like body. Great for sharing.
+              </p>
+            </div>
+            <div class="menu-item">
+              <div class="menu-item-header">
+                <span class="menu-item-name">Cold Brew</span>
+                <span class="menu-item-price">$4.50</span>
+              </div>
+              <p class="text-muted text-sm">
+                Steeped 24 hours. Chocolatey and refreshing.
+              </p>
+            </div>
+            <div class="menu-item">
+              <div class="menu-item-header">
+                <span class="menu-item-name">Nitro Cold Brew</span>
+                <span class="menu-item-price">$5.50</span>
+              </div>
+              <p class="text-muted text-sm">
+                Infused with nitrogen for a creamy, stout-like texture.
+              </p>
+            </div>
+          </div>
+
+          <div class="menu-panel" id="seasonal">
+            <div class="menu-item">
+              <div class="menu-item-header">
+                <span class="menu-item-name">Cardamom Rose Latte</span>
+                <span class="menu-item-price">$6.00</span>
+              </div>
+              <p class="text-muted text-sm">
+                House-made syrup with floral notes.
+              </p>
+            </div>
+            <div class="menu-item">
+              <div class="menu-item-header">
+                <span class="menu-item-name">Spiced Maple Cold Brew</span>
+                <span class="menu-item-price">$5.75</span>
+              </div>
+              <p class="text-muted text-sm">
+                Cold brew topped with cinnamon-infused maple cold foam.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 5: ABOUT -->
+      <section id="about">
+        <div class="container section-header" data-reveal>
+          <h2>Our Story</h2>
+          <p class="text-muted">Crafting connection, one cup at a time.</p>
+        </div>
+
+        <div class="container team-grid" data-reveal>
+          <div class="team-card">
+            <img
+              src="https://picsum.photos/seed/person1/400/500"
+              loading="lazy"
+              alt="Head Roaster"
+            />
+            <div class="team-info">
+              <h3>Elena Rostova</h3>
+              <p class="text-primary">Head Roaster</p>
+            </div>
+          </div>
+          <div class="team-card">
+            <img
+              src="https://picsum.photos/seed/person2/400/500"
+              loading="lazy"
+              alt="Lead Barista"
+            />
+            <div class="team-info">
+              <h3>Marcus Vance</h3>
+              <p class="text-primary">Lead Barista</p>
+            </div>
+          </div>
+          <div class="team-card">
+            <img
+              src="https://picsum.photos/seed/person3/400/500"
+              loading="lazy"
+              alt="Founder"
+            />
+            <div class="team-info">
+              <h3>Sarah Jenkins</h3>
+              <p class="text-primary">Founder</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="container">
+          <h3 style="margin-bottom: var(--space-md)">Journey</h3>
+          <div class="timeline-container">
+            <div class="timeline-item">
+              <div class="timeline-line"></div>
+              <div class="timeline-dot"></div>
+              <div class="timeline-year">2019</div>
+              <p class="text-muted">Founded in a Brooklyn garage</p>
+            </div>
+            <div class="timeline-item">
+              <div class="timeline-line"></div>
+              <div class="timeline-dot"></div>
+              <div class="timeline-year">2020</div>
+              <p class="text-muted">First brick-and-mortar on DeKalb Ave</p>
+            </div>
+            <div class="timeline-item">
+              <div class="timeline-line"></div>
+              <div class="timeline-dot"></div>
+              <div class="timeline-year">2021</div>
+              <p class="text-muted">
+                Direct-trade partnership with Ethiopian farmers
+              </p>
+            </div>
+            <div class="timeline-item">
+              <div class="timeline-line"></div>
+              <div class="timeline-dot"></div>
+              <div class="timeline-year">2022</div>
+              <p class="text-muted">
+                Launched online shop, shipped to all 50 states
+              </p>
+            </div>
+            <div class="timeline-item">
+              <div class="timeline-line"></div>
+              <div class="timeline-dot"></div>
+              <div class="timeline-year">2024</div>
+              <p class="text-muted">Roastery expansion, 3 new origins</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 6: TESTIMONIALS -->
+      <section id="testimonials">
+        <div class="container section-header" data-reveal>
+          <h2>Community</h2>
+          <p class="text-muted">What our regulars are saying.</p>
+        </div>
+
+        <div class="carousel-wrapper" data-reveal>
+          <div class="carousel-track" id="carousel-track">
+            <!-- Slide 1 -->
+            <div class="testimonial-card">
+              <div class="testimonial-glass">
+                <span class="quote-mark">"</span>
+                <p class="testimonial-text">
+                  The Ethiopian Yirgacheffe completely changed how I experience
+                  my mornings. Bright, floral, and roasted to absolute
+                  perfection. Bean Haven is unmatched.
+                </p>
+                <div class="testimonial-author">
+                  <img
+                    src="https://picsum.photos/seed/user1/100/100"
+                    class="author-avatar"
+                    alt="User"
+                    loading="lazy"
+                  />
+                  <div class="author-info">
+                    <h4>Michael T.</h4>
+                    <p>Design Director</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <!-- Slide 2 -->
+            <div class="testimonial-card">
+              <div class="testimonial-glass">
+                <span class="quote-mark">"</span>
+                <p class="testimonial-text">
+                  I appreciate the Apple-esque restraint in their cafe design,
+                  but it’s the kinetic energy of their baristas and the quality
+                  of their espresso that keeps me coming back.
+                </p>
+                <div class="testimonial-author">
+                  <img
+                    src="https://picsum.photos/seed/user2/100/100"
+                    class="author-avatar"
+                    alt="User"
+                    loading="lazy"
+                  />
+                  <div class="author-info">
+                    <h4>Sarah L.</h4>
+                    <p>Software Engineer</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <!-- Slide 3 -->
+            <div class="testimonial-card">
+              <div class="testimonial-glass">
+                <span class="quote-mark">"</span>
+                <p class="testimonial-text">
+                  Not just a coffee shop, it’s a sanctuary. The direct-trade
+                  commitment really shines through in the vibrant, nuanced
+                  flavors of every single pour-over they make.
+                </p>
+                <div class="testimonial-author">
+                  <img
+                    src="https://picsum.photos/seed/user3/100/100"
+                    class="author-avatar"
+                    alt="User"
+                    loading="lazy"
+                  />
+                  <div class="author-info">
+                    <h4>David R.</h4>
+                    <p>Local Architect</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="carousel-dots" id="carousel-dots">
+            <button
+              class="dot active"
+              data-index="0"
+              aria-label="Slide 1"
+            ></button>
+            <button class="dot" data-index="1" aria-label="Slide 2"></button>
+            <button class="dot" data-index="2" aria-label="Slide 3"></button>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 7: CONTACT -->
+      <section id="contact">
+        <div class="container contact-grid">
+          <div class="contact-info" data-reveal>
+            <h2>Let's Talk Coffee.</h2>
+            <p>
+              Whether you're inquiring about wholesale, career opportunities, or
+              just want to chat about our roasting process, drop us a line.
+            </p>
+            <div style="margin-top: var(--space-lg)">
+              <h4
+                style="
+                  font-family: &quot;Inter&quot;, sans-serif;
+                  margin-bottom: 8px;
+                "
+              >
+                Roastery & Cafe
+              </h4>
+              <p class="text-muted" style="margin-bottom: 24px">
+                124 DeKalb Ave<br />Brooklyn, NY 11201
+              </p>
+              <h4
+                style="
+                  font-family: &quot;Inter&quot;, sans-serif;
+                  margin-bottom: 8px;
+                "
+              >
+                Hours
+              </h4>
+              <p class="text-muted">
+                Mon-Fri: 7am - 6pm<br />Sat-Sun: 8am - 7pm
+              </p>
+            </div>
+          </div>
+
+          <div
+            class="contact-form-wrapper"
+            data-reveal
+            style="transition-delay: 200ms"
+          >
+            <form id="contact-form" class="contact-form" novalidate>
+              <div class="form-group">
+                <input
+                  type="text"
+                  id="name"
+                  class="form-input"
+                  placeholder=" "
+                  required
+                />
+                <label for="name" class="form-label">Name</label>
+                <span class="form-error"
+                  >Please enter at least 2 characters.</span
+                >
+              </div>
+              <div class="form-group">
+                <input
+                  type="email"
+                  id="email"
+                  class="form-input"
+                  placeholder=" "
+                  required
+                />
+                <label for="email" class="form-label">Email</label>
+                <span class="form-error"
+                  >Please enter a valid email address.</span
+                >
+              </div>
+              <div class="form-group">
+                <input
+                  type="text"
+                  id="subject"
+                  class="form-input"
+                  placeholder=" "
+                  required
+                />
+                <label for="subject" class="form-label">Subject</label>
+                <span class="form-error">Please enter a subject.</span>
+              </div>
+              <div class="form-group">
+                <textarea
+                  id="message"
+                  class="form-input"
+                  placeholder=" "
+                  required
+                ></textarea>
+                <label for="message" class="form-label">Message</label>
+                <span class="form-error"
+                  >Please write at least 10 characters.</span
+                >
+              </div>
+              <button
+                type="submit"
+                class="btn btn-primary btn-submit"
+                style="width: 100%"
+              >
+                <span class="spinner"></span>
+                <span class="btn-text">Send Message</span>
+              </button>
+
+              <div class="success-state" id="success-state">
+                <div class="success-icon">
+                  <svg viewBox="0 0 24 24">
+                    <polyline points="20 6 9 17 4 12"></polyline>
+                  </svg>
+                </div>
+                <h3>Thanks! Your message is brewing.</h3>
+                <p class="text-muted" style="margin-top: 8px">
+                  We'll get back to you within 24 hours.
+                </p>
+              </div>
+            </form>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- SECTION 8: FOOTER -->
+    <footer>
+      <div class="container">
+        <div class="footer-grid">
+          <div class="footer-brand">
+            <a href="#" class="logo" data-cursor-grow>
+              <svg viewBox="0 0 24 24">
+                <path
+                  d="M18.8 6.5C18.2 5 16.5 4 14.5 4c-3.3 0-6 2.7-6 6 0 .5.1 1 .2 1.4-1.5.8-2.7 2-3.3 3.5C4.8 16.4 6.5 17.4 8.5 17.4c3.3 0 6-2.7 6-6 0-.5-.1-1-.2-1.4 1.5-.8 2.7-2 3.3-3.5zm-5.8 8.8c.6 1.1.9 2.2.9 3.2 0 1.2-.5 2.2-1.2 2.9-.6-.9-.9-2-.9-3 0-1.2.5-2.2 1.2-2.9z"
+                />
+              </svg>
+              Bean Haven
+            </a>
+            <p>
+              Single-origin specialty coffee, expertly roasted for those who
+              appreciate the craft. Built on quality, community, and design.
+            </p>
+          </div>
+
+          <div class="footer-links">
+            <h4>Quick Links</h4>
+            <ul>
+              <li><a href="#shop" data-cursor-grow>Shop Single Origins</a></li>
+              <li><a href="#menu" data-cursor-grow>Café Menu</a></li>
+              <li><a href="#about" data-cursor-grow>Our Story</a></li>
+              <li>
+                <a href="#contact" data-cursor-grow>Wholesale Inquiries</a>
+              </li>
+            </ul>
+          </div>
+
+          <div class="footer-connect">
+            <h4>Connect</h4>
+            <div class="social-links">
+              <a
+                href="#"
+                class="social-icon"
+                aria-label="Instagram"
+                data-cursor-grow
+              >
+                <svg viewBox="0 0 24 24">
+                  <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+                  <path
+                    d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"
+                  ></path>
+                  <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+                </svg>
+              </a>
+              <a
+                href="#"
+                class="social-icon"
+                aria-label="TikTok"
+                data-cursor-grow
+              >
+                <svg viewBox="0 0 24 24">
+                  <path
+                    d="M9 12a4 4 0 1 0 4 4V4a5 5 0 0 0 5 5v3a3 3 0 0 1-3-3v10a8 8 0 1 1-8-8v3a5 5 0 1 0 5 5z"
+                  ></path>
+                </svg>
+              </a>
+              <a
+                href="#"
+                class="social-icon"
+                aria-label="Twitter"
+                data-cursor-grow
+              >
+                <svg viewBox="0 0 24 24">
+                  <path
+                    d="M22 4s-.7 2.1-2 3.4c1.6 10-9.4 17.3-18 11.6 2.2.1 4.4-.6 6-2C3 15.5.5 9.6 3 5c2.2 2.6 5.6 4.1 9 4-.9-4.2 4-6.6 7-3.8 1.1 0 3-1.2 3-1.2z"
+                  ></path>
+                </svg>
+              </a>
+            </div>
+            <form
+              id="newsletter-form"
+              class="newsletter-form"
+              onsubmit="
+                event.preventDefault();
+                document.getElementById('nl-input').style.opacity = '0';
+                document.getElementById('nl-btn').style.opacity = '0';
+                document.getElementById('nl-success').style.opacity = '1';
+              "
+            >
+              <input
+                type="email"
+                id="nl-input"
+                class="newsletter-input"
+                placeholder="Join our newsletter"
+                required
+              />
+              <button
+                type="submit"
+                id="nl-btn"
+                class="newsletter-btn"
+                data-cursor-grow
+              >
+                Join
+              </button>
+              <div id="nl-success" class="newsletter-success">
+                You're in! ☕
+              </div>
+            </form>
+          </div>
+        </div>
+
+        <div class="footer-bottom">
+          <p>&copy; 2024 Bean Haven. All Rights Reserved.</p>
+          <div style="display: flex; gap: 16px">
+            <a href="#" data-cursor-grow>Privacy Policy</a>
+            <a href="#" data-cursor-grow>Terms of Service</a>
+          </div>
+        </div>
+      </div>
+    </footer>
+
+    <div class="toast-container" id="toast-container"></div>
+
+    <!-- SCRIPTS -->
+    <script>
+      // JS Skeleton
+      const cursor = document.getElementById("cursor");
+      const heroCtas = document.querySelectorAll(".hero-ctas .btn");
+
+      // MODULE 1: Custom Cursor
+      document.addEventListener("mousemove", (e) => {
+        cursor.style.transform = `translate(${e.clientX}px, ${e.clientY}px) translate(-50%, -50%)`;
+      });
+      document.querySelectorAll("[data-cursor-grow]").forEach((el) => {
+        el.addEventListener("mouseenter", () => cursor.classList.add("grow"));
+        el.addEventListener("mouseleave", () =>
+          cursor.classList.remove("grow"),
+        );
+      });
+
+      // MODULE 2: Navigation
+      const navbar = document.getElementById("navbar");
+      window.addEventListener("scroll", () => {
+        if (window.scrollY > 80) {
+          navbar.classList.add("scrolled");
+        } else {
+          navbar.classList.remove("scrolled");
+        }
+      });
+
+      // MODULE 3: Hero Ripple
+      const buttons = document.querySelectorAll(".btn");
+      buttons.forEach((btn) => {
+        btn.addEventListener("click", function (e) {
+          // Exclude links that just jump to anchors
+          if (
+            this.tagName !== "A" ||
+            !this.getAttribute("href").startsWith("#")
+          ) {
+            let x = e.clientX - e.target.getBoundingClientRect().left;
+            let y = e.clientY - e.target.getBoundingClientRect().top;
+            let ripples = document.createElement("span");
+            ripples.classList.add("ripple");
+            ripples.style.left = x + "px";
+            ripples.style.top = y + "px";
+            this.appendChild(ripples);
+            setTimeout(() => {
+              ripples.remove();
+            }, 600);
+          }
+        });
+      });
+
+      // MODULE 4: Scroll Reveal
+      const revealElements = document.querySelectorAll("[data-reveal]");
+      const revealObserver = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add("revealed");
+              revealObserver.unobserve(entry.target);
+            }
+          });
+        },
+        { threshold: 0.15 },
+      );
+      revealElements.forEach((el) => revealObserver.observe(el));
+
+      // MODULE 5: Product Render + Filter + Cart
+      const products = [
+        {
+          id: 1,
+          name: "Ethiopian Yirgacheffe",
+          roast: "light",
+          price: 19,
+          rating: 5,
+          reviews: 128,
+          img: "seed/coffee1",
+        },
+        {
+          id: 2,
+          name: "Colombian Supremo",
+          roast: "medium",
+          price: 16,
+          rating: 5,
+          reviews: 94,
+          img: "seed/coffee2",
+        },
+        {
+          id: 3,
+          name: "Sumatra Mandheling",
+          roast: "dark",
+          price: 18,
+          rating: 4,
+          reviews: 76,
+          img: "seed/coffee3",
+        },
+        {
+          id: 4,
+          name: "Guatemala Antigua",
+          roast: "medium",
+          price: 17,
+          rating: 5,
+          reviews: 112,
+          img: "seed/coffee4",
+        },
+        {
+          id: 5,
+          name: "Kenya AA",
+          roast: "light",
+          price: 22,
+          rating: 5,
+          reviews: 89,
+          img: "seed/coffee5",
+        },
+        {
+          id: 6,
+          name: "Brazil Santos",
+          roast: "espresso",
+          price: 15,
+          rating: 4,
+          reviews: 203,
+          img: "seed/coffee6",
+        },
+        {
+          id: 7,
+          name: "Costa Rica Tarrazu",
+          roast: "light",
+          price: 21,
+          rating: 5,
+          reviews: 67,
+          img: "seed/coffee7",
+        },
+        {
+          id: 8,
+          name: "Italian Roast Blend",
+          roast: "dark",
+          price: 14,
+          rating: 4,
+          reviews: 156,
+          img: "seed/coffee8",
+        },
+        {
+          id: 9,
+          name: "Panama Geisha",
+          roast: "light",
+          price: 25,
+          rating: 5,
+          reviews: 43,
+          img: "seed/coffee9",
+        },
+        {
+          id: 10,
+          name: "House Espresso Blend",
+          roast: "espresso",
+          price: 13,
+          rating: 5,
+          reviews: 318,
+          img: "seed/coffee10",
+        },
+        {
+          id: 11,
+          name: "Peru Organic",
+          roast: "medium",
+          price: 18,
+          rating: 4,
+          reviews: 81,
+          img: "seed/coffee11",
+        },
+        {
+          id: 12,
+          name: "Java Estate Dark",
+          roast: "dark",
+          price: 16,
+          rating: 4,
+          reviews: 99,
+          img: "seed/coffee12",
+        },
+      ];
+
+      const productGrid = document.getElementById("product-grid");
+      products.forEach((p, index) => {
+        const card = document.createElement("article");
+        card.className = "product-card";
+        card.setAttribute("data-roast", p.roast);
+        card.style.transitionDelay = `${(index % 4) * 50}ms`;
+        card.innerHTML = `
+        <div class="card-image-wrap">
+          <img src="https://picsum.photos/${p.img}/400/400" loading="lazy" alt="${p.name}">
+          <div class="card-quick-add">
+            <button class="add-to-cart-btn" data-id="${p.id}" data-name="${p.name}" data-price="${p.price}">
+              Add to Cart
+            </button>
+          </div>
+        </div>
+        <div class="card-body">
+          <span class="roast-badge">${p.roast} Roast</span>
+          <h3 class="product-name">${p.name}</h3>
+          <div class="product-meta">
+            <span class="stars">${"★".repeat(p.rating)}${"☆".repeat(5 - p.rating)}</span>
+            <span class="review-count">(${p.reviews})</span>
+          </div>
+          <div class="product-footer">
+            <span class="price">$${p.price.toFixed(2)}</span>
+          </div>
+        </div>
+      `;
+        productGrid.appendChild(card);
+      });
+
+      // Filters
+      const filterBtns = document.querySelectorAll(".filter-btn");
+      const cards = document.querySelectorAll(".product-card");
+      filterBtns.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          filterBtns.forEach((b) => b.classList.remove("active"));
+          btn.classList.add("active");
+          const filter = btn.getAttribute("data-filter");
+          cards.forEach((card) => {
+            if (
+              filter === "all" ||
+              card.getAttribute("data-roast") === filter
+            ) {
+              card.classList.remove("hidden");
+              card.style.position = "relative";
+            } else {
+              card.classList.add("hidden");
+              setTimeout(() => {
+                if (card.classList.contains("hidden"))
+                  card.style.position = "absolute";
+              }, 400);
+            }
+          });
+        });
+      });
+
+      // Cart functionality
+      let cart = [];
+      const cartCount = document.querySelector(".cart-count");
+      const toastContainer = document.getElementById("toast-container");
+
+      document.addEventListener("click", (e) => {
+        if (e.target.classList.contains("add-to-cart-btn")) {
+          const id = e.target.getAttribute("data-id");
+          const name = e.target.getAttribute("data-name");
+          cart.push(id);
+          cartCount.textContent = cart.length;
+          cartCount.classList.remove("visible");
+          setTimeout(() => cartCount.classList.add("visible"), 50);
+          showToast(`Added ${name} to cart.`);
+        }
+      });
+
+      function showToast(message) {
+        const toast = document.createElement("div");
+        toast.className = "toast";
+        toast.innerHTML = `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--primary)" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg> ${message}`;
+        toastContainer.appendChild(toast);
+        setTimeout(() => toast.classList.add("show"), 10);
+        setTimeout(() => {
+          toast.classList.remove("show");
+          toast.classList.add("hide");
+          setTimeout(() => toast.remove(), 400);
+        }, 2800);
+      }
+
+      // MODULE 6: Menu Tabs
+      const tabBtns = document.querySelectorAll(".tab-btn");
+      const menuPanels = document.querySelectorAll(".menu-panel");
+      tabBtns.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          tabBtns.forEach((b) => b.classList.remove("active"));
+          btn.classList.add("active");
+          const target = btn.getAttribute("data-target");
+          menuPanels.forEach((panel) => {
+            if (panel.id === target) {
+              panel.classList.add("active");
+            } else {
+              panel.classList.remove("active");
+            }
+          });
+        });
+      });
+
+      // MODULE 9: Timeline Animation
+      const timelineItems = document.querySelectorAll(".timeline-item");
+      const timelineObserver = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add("visible");
+              timelineObserver.unobserve(entry.target);
+            }
+          });
+        },
+        { threshold: 0.5 },
+      );
+      timelineItems.forEach((el, index) => {
+        el.style.transitionDelay = `${index * 150}ms`;
+        timelineObserver.observe(el);
+      });
+
+      // MODULE 7: Testimonials Carousel
+      const track = document.getElementById("carousel-track");
+      const dotsArray = Array.from(document.querySelectorAll(".dot"));
+      let slideIndex = 0;
+      let interval;
+
+      function updateCarousel() {
+        track.style.transform = `translateX(-${slideIndex * 100}%)`;
+        dotsArray.forEach((dot, idx) => {
+          dot.classList.toggle("active", idx === slideIndex);
+        });
+      }
+      function nextSlide() {
+        slideIndex = (slideIndex + 1) % dotsArray.length;
+        updateCarousel();
+      }
+      function prevSlide() {
+        slideIndex = (slideIndex - 1 + dotsArray.length) % dotsArray.length;
+        updateCarousel();
+      }
+
+      interval = setInterval(nextSlide, 4000);
+
+      const carouselWrapper = document.querySelector(".carousel-wrapper");
+      carouselWrapper.addEventListener("mouseenter", () =>
+        clearInterval(interval),
+      );
+      carouselWrapper.addEventListener(
+        "mouseleave",
+        () => (interval = setInterval(nextSlide, 4000)),
+      );
+
+      dotsArray.forEach((dot) => {
+        dot.addEventListener("click", (e) => {
+          slideIndex = parseInt(e.target.getAttribute("data-index"));
+          updateCarousel();
+        });
+      });
+
+      let startX = 0;
+      carouselWrapper.addEventListener(
+        "touchstart",
+        (e) => {
+          clearInterval(interval);
+          startX = e.touches[0].clientX;
+        },
+        { passive: true },
+      );
+      carouselWrapper.addEventListener(
+        "touchend",
+        (e) => {
+          const endX = e.changedTouches[0].clientX;
+          if (startX - endX > 50) nextSlide();
+          else if (endX - startX > 50) prevSlide();
+          interval = setInterval(nextSlide, 4000);
+        },
+        { passive: true },
+      );
+
+      // MODULE 8: Contact Form
+      const form = document.getElementById("contact-form");
+      const nameInput = document.getElementById("name");
+      const emailInput = document.getElementById("email");
+      const subjectInput = document.getElementById("subject");
+      const messageInput = document.getElementById("message");
+
+      function validateField(input, condition) {
+        const group = input.parentElement;
+        if (input.value.length === 0) return false;
+        if (condition) {
+          group.classList.remove("invalid");
+          group.classList.add("valid");
+          return true;
+        } else {
+          group.classList.remove("valid");
+          group.classList.add("invalid");
+          return false;
+        }
+      }
+
+      const validateName = () =>
+        validateField(nameInput, nameInput.value.trim().length >= 2);
+      const validateEmail = () =>
+        validateField(
+          emailInput,
+          /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(emailInput.value),
+        );
+      const validateSubject = () =>
+        validateField(subjectInput, subjectInput.value.trim().length > 0);
+      const validateMessage = () =>
+        validateField(messageInput, messageInput.value.trim().length >= 10);
+
+      [nameInput, emailInput, subjectInput, messageInput].forEach((el) => {
+        el.addEventListener("input", () => {
+          if (
+            el.parentElement.classList.contains("invalid") ||
+            el.parentElement.classList.contains("valid")
+          ) {
+            if (el.id === "name") validateName();
+            if (el.id === "email") validateEmail();
+            if (el.id === "subject") validateSubject();
+            if (el.id === "message") validateMessage();
+          }
+        });
+        el.addEventListener("blur", () => {
+          if (el.id === "name") validateName();
+          if (el.id === "email") validateEmail();
+          if (el.id === "subject") validateSubject();
+          if (el.id === "message") validateMessage();
+        });
+      });
+
+      form.addEventListener("submit", (e) => {
+        e.preventDefault();
+
+        const isNameValid = validateName();
+        const isEmailValid = validateEmail();
+        const isSubjectValid = validateSubject();
+        const isMessageValid = validateMessage();
+
+        if (isNameValid && isEmailValid && isSubjectValid && isMessageValid) {
+          const submitBtn = form.querySelector(".btn-submit");
+          const btnText = submitBtn.querySelector(".btn-text");
+
+          submitBtn.classList.add("loading");
+          btnText.textContent = "Sending...";
+          submitBtn.disabled = true;
+
+          setTimeout(() => {
+            submitBtn.classList.remove("loading");
+            document.getElementById("success-state").classList.add("active");
+            fireConfetti();
+          }, 1500);
+        } else {
+          form.classList.add("shake");
+          setTimeout(() => form.classList.remove("shake"), 400);
+        }
+      });
+
+      function fireConfetti() {
+        const colors = ["var(--primary)", "var(--accent)", "var(--cream)"];
+        for (let i = 0; i < 60; i++) {
+          const conf = document.createElement("div");
+          conf.className = "confetti";
+          conf.style.left = Math.random() * 100 + "vw";
+          conf.style.background =
+            colors[Math.floor(Math.random() * colors.length)];
+          conf.style.animationDuration = Math.random() + 1.5 + "s";
+          conf.style.transform = `scale(${Math.random() + 0.5})`;
+          document.body.appendChild(conf);
+          setTimeout(() => conf.remove(), 4000);
+        }
+      }
+
+      // Smooth Scroll for Hash Links
+      document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
+        anchor.addEventListener("click", function (e) {
+          e.preventDefault();
+          document.querySelector(this.getAttribute("href")).scrollIntoView({
+            behavior: "smooth",
+          });
+        });
+      });
+    </script>
+  </body>
+</html>
